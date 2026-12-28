@@ -1,0 +1,15 @@
+{
+  "comentario": "Sites do Olho Vivo que aparecem no portal. Para pôr uma cidade nova, acrescente o nome do repositório (o endereço é gabrielseibel.github.io/<repo>/).",
+  "base": "https://gabrielseibel.github.io",
+  "sites": [
+    "olho-vivo-gaurama",
+    "olho-vivo-nonoai",
+    "olho-vivo-erechim",
+    "olho-vivo-viadutos",
+    "olho-vivo-cordilheira-alta",
+    "olho-vivo-chapeco",
+    "olho-vivo-xanxere",
+    "olho-vivo-xaxim",
+    "olho-vivo-lajeado-grande"
+  ]
+}

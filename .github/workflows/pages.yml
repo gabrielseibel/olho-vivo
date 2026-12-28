@@ -1,0 +1,52 @@
+name: Publicar o portal
+
+# Todo dia, depois que os sites das cidades se atualizam, lê o resumo de cada um e republica o portal.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '43 10 * * *'   # 07:43 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resumo de cada cidade (dos sites publicados)
+        run: python3 -u scripts/atualizar.py
+
+      - name: Guardar no repositório
+        run: |
+          git config user.name "olho-vivo-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/index.html site/dados/cidades.json
+          git diff --cached --quiet || (git commit -m "cidades: $(TZ=America/Sao_Paulo date +%F)" && git pull --rebase -X theirs -q origin main && git push)
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
